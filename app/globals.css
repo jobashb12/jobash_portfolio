@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+@import 'shadcn/tailwind.css';
+
+/* Make the `dark:` variant respond to the `.dark` class on <html>
+   instead of the prefers-color-scheme media query (Tailwind v4 default). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme tokens MUST live in @theme so Tailwind v4 generates the
+   matching utilities (bg-background, text-foreground, border-border, ...).
+   These default (light) values are emitted as CSS variables on :root and
+   are overridden at runtime by the `.dark` selector below. */
+@theme {
+  --font-sans: var(--font-geist-sans), 'Geist Fallback';
+  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
+
+  --color-background: #ffffff;
+  --color-foreground: #0a0a0a;
+  --color-card: #f5f5f5;
+  --color-card-foreground: #0a0a0a;
+  --color-muted: #e5e5e5;
+  --color-muted-foreground: #666666;
+  --color-accent: #3b82f6;
+  --color-accent-foreground: #ffffff;
+  --color-border: #e5e5e5;
+  --color-ring: #3b82f6;
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-background: #0f172a;
+  --color-foreground: #f8fafc;
+  --color-card: #1e293b;
+  --color-card-foreground: #f8fafc;
+  --color-muted: #334155;
+  --color-muted-foreground: #cbd5e1;
+  --color-accent: #60a5fa;
+  --color-accent-foreground: #0f172a;
+  --color-border: #334155;
+  --color-ring: #60a5fa;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+  
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+  
+  h3 {
+    @apply text-2xl;
+  }
+  
+  p {
+    @apply leading-relaxed;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent to-blue-600 bg-clip-text text-transparent;
+  }
+  
+  .glass {
+    @apply backdrop-blur-lg bg-white/10 border border-white/20 dark:bg-slate-900/40 dark:border-slate-700/30;
+  }
+  
+  .soft-shadow {
+    @apply shadow-lg shadow-black/5 dark:shadow-black/20;
+  }
+  
+  .card-base {
+    @apply rounded-xl border border-border bg-card p-6 shadow-lg shadow-black/5 dark:shadow-black/20 transition-all duration-300;
+  }
+  
+  .button-base {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 font-medium transition-all duration-200;
+  }
+  
+  .section-container {
+    @apply mx-auto max-w-6xl px-4 py-12 md:py-16 lg:py-20;
+  }
+}
