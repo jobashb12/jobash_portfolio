@@ -10,19 +10,21 @@
    These default (light) values are emitted as CSS variables on :root and
    are overridden at runtime by the `.dark` selector below. */
 @theme {
-  --font-sans: var(--font-geist-sans), 'Geist Fallback';
-  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --color-background: #ffffff;
   --color-foreground: #0a0a0a;
   --color-card: #f5f5f5;
   --color-card-foreground: #0a0a0a;
   --color-muted: #e5e5e5;
-  --color-muted-foreground: #666666;
-  --color-accent: #3b82f6;
+  --color-muted-foreground: #525252;
+  --color-accent: #1d4ed8;
+  --color-accent-end: #2563eb;
   --color-accent-foreground: #ffffff;
   --color-border: #e5e5e5;
-  --color-ring: #3b82f6;
+  --color-input-border: #737373;
+  --color-ring: #1d4ed8;
 }
 
 :root {
@@ -38,8 +40,10 @@
   --color-muted: #334155;
   --color-muted-foreground: #cbd5e1;
   --color-accent: #60a5fa;
+  --color-accent-end: #818cf8;
   --color-accent-foreground: #0f172a;
   --color-border: #334155;
+  --color-input-border: #64748b;
   --color-ring: #60a5fa;
 }
 
@@ -50,6 +54,11 @@
   
   html {
     @apply font-sans scroll-smooth;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -75,11 +84,7 @@
 
 @layer components {
   .gradient-text {
-    @apply bg-gradient-to-r from-accent to-blue-600 bg-clip-text text-transparent;
-  }
-  
-  .glass {
-    @apply backdrop-blur-lg bg-white/10 border border-white/20 dark:bg-slate-900/40 dark:border-slate-700/30;
+    @apply bg-gradient-to-r from-accent to-accent-end bg-clip-text text-transparent;
   }
   
   .soft-shadow {
@@ -91,10 +96,64 @@
   }
   
   .button-base {
-    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 font-medium transition-all duration-200;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium transition-colors duration-200;
   }
   
   .section-container {
-    @apply mx-auto max-w-6xl px-4 py-12 md:py-16 lg:py-20;
+    @apply mx-auto max-w-6xl scroll-mt-16 px-4 py-12 sm:px-6 md:scroll-mt-20 md:py-16 lg:py-20;
+  }
+
+  .tag {
+    @apply inline-block rounded-full bg-accent/10 px-3 py-1 text-sm font-medium text-accent;
+  }
+
+  /* Soft accent glows, painted as gradients (much cheaper than blur filters). */
+  .hero-glow {
+    background-image:
+      radial-gradient(
+        circle at 85% 20%,
+        color-mix(in srgb, var(--color-accent) 6%, transparent),
+        transparent 35%
+      ),
+      radial-gradient(
+        circle at 15% 80%,
+        color-mix(in srgb, var(--color-accent) 6%, transparent),
+        transparent 40%
+      );
+  }
+
+  /* Skip layout and paint for off-screen sections until they are needed. */
+  .defer-render {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 800px;
+  }
+
+  /* Transform only: the hero text is visible from the first paint. */
+  .hero-enter {
+    animation: hero-enter 0.5s ease-out both;
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
