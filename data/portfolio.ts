@@ -373,8 +373,14 @@ export const projects: { heading: string; liveLabel: string; items: Project[] } 
       isLive: true,
       description:
         'Tax filing tool for UK individuals, sole traders and landlords, integrated with HMRC. I built the dynamic tax forms (SA100, SA102, SA103, SA110), the reusable questionnaire system and the section-driven workflow engine.',
-      // TODO: add public/projects/taxberry-home.png (1600x1000). The site returned HTTP 403
-      // to the capture script, so take it by hand, then add an `images` entry here.
+      images: [
+        {
+          src: '/projects/taxberry-home.png',
+          alt: 'TaxBerry homepage: file your UK tax return accurately, quickly and with confidence',
+          width: 1600,
+          height: 1000,
+        },
+      ],
       tags: ['React', 'Node.js', 'BullMQ', 'PDF generation', 'HMRC APIs'],
       link: { label: 'Live site', url: taxBerryUrl },
     },
@@ -400,34 +406,43 @@ export const projects: { heading: string; liveLabel: string; items: Project[] } 
   ],
 }
 
-const linkedInActivity = 'https://www.linkedin.com/in/jobashbutt/recent-activity/all/'
+const linkedInPost = (activityId: string) =>
+  `https://www.linkedin.com/feed/update/urn:li:activity:${activityId}/`
 
-export const writing = {
+export interface Post {
+  title: string
+  summary: string
+  /** Short format label shown on the card. */
+  tag?: string
+  url: string
+}
+
+export const writing: { heading: string; intro: string; linkLabel: string; posts: Post[] } = {
   heading: 'Writing',
   intro: 'Guides I’ve published on LinkedIn.',
   linkLabel: 'Read on LinkedIn',
-  // TODO: replace each `url` with the exact LinkedIn post URL.
   posts: [
     {
       title: 'Bloom Filters Explained: Zero to Production',
       summary: '43-page visual guide',
-      url: linkedInActivity,
+      url: linkedInPost('7484727374484393984'),
     },
     {
       title: 'Both Store 0s & 1s: So Why Graph Databases Exist?',
       summary: '26-page guide',
-      url: linkedInActivity,
+      url: linkedInPost('7493047303549755392'),
     },
     {
       title: 'If AI Writes Code, What Makes You an Engineer?',
       summary: 'SLI, SLO and SLA explained',
-      url: linkedInActivity,
+      url: linkedInPost('7504765994456948736'),
     },
     {
       title: 'I Was Wrong About SameSite, CSRF & CORS for Years',
-      // TODO: confirm or reword this one-line summary.
-      summary: 'A guide to SameSite, CSRF and CORS',
-      url: linkedInActivity,
+      summary: 
+        'The myths I believed about SameSite cookies, CSRF and CORS, and how the three actually work together.',
+      tag: '8-page carousel',
+      url: linkedInPost('7483825308723425280'),
     },
   ],
 }

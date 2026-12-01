@@ -16,6 +16,7 @@ export function Writing() {
                 <BookOpen aria-hidden="true" className="h-6 w-6 text-accent" />
                 <h3 className="text-lg font-semibold">{post.title}</h3>
                 <p className="text-sm text-muted-foreground">{post.summary}</p>
+                {post.tag && <p className="tag self-start text-xs">{post.tag}</p>}
                 {/* The ::after overlay makes the whole card clickable. */}
                 <a
                   href={post.url}

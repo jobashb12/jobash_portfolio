@@ -20,9 +20,11 @@ function ProjectHeader({ project }: { project: Project }) {
 
   if (!main) {
     return (
-      <div className="flex aspect-[16/10] flex-col justify-between gap-4 bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 p-4 text-white sm:p-6">
-        <Icon aria-hidden="true" className="h-9 w-9" />
-        {title}
+      <div className="flex aspect-[16/10] flex-col items-center justify-center gap-4 bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 p-4 text-center text-white sm:p-6">
+        <span className="rounded-2xl border border-white/20 bg-white/10 p-4">
+          <Icon aria-hidden="true" className="h-10 w-10" />
+        </span>
+        <div className="max-w-sm">{title}</div>
       </div>
     )
   }
