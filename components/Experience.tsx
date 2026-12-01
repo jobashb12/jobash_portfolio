@@ -54,7 +54,7 @@ export function Experience() {
                     href={item.link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-accent underline underline-offset-4"
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent underline underline-offset-4"
                   >
                     {item.link.label}
                     <ExternalLink aria-hidden="true" className="h-4 w-4" />

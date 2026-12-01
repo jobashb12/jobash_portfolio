@@ -18,7 +18,6 @@ export const profile = {
   phone: '+92 312 1400044',
   phoneHref: 'tel:+923121400044',
   whatsappHref: 'https://wa.me/923121400044',
-  // TODO: add the current CV as public/Jobash-Ali-Resume.pdf. The link 404s until then.
   resumeUrl: '/Jobash-Ali-Resume.pdf',
 }
 
@@ -137,6 +136,11 @@ export const skills = {
   ],
 }
 
+const synkliUrl = 'https://synkli.com.au/'
+const aalimsUrl = 'https://apps.microsoft.com/detail/9n6jn3qbnk3d'
+const dealWheelsUrl = 'https://dealwheels-client.vercel.app/'
+const taxBerryUrl = 'https://taxberry.co.uk/'
+
 export interface Role {
   role: string
   company: string
@@ -173,7 +177,8 @@ export const experience: { heading: string; roles: Role[] } = {
       company: 'Confidential Client',
       workMode: 'Remote',
       period: 'Mar 2026 – Aug 2026',
-      context: 'Project: Car Auction & Bidding Platform.',
+      context: 'Project: DealWheels, Car Auction & Bidding Platform.',
+      link: { label: 'Live demo', url: dealWheelsUrl },
       stack: ['NestJS', 'PostgreSQL', 'Redis', 'BullMQ', 'Cloudflare R2'],
       bullets: [
         'Backend of a scalable car auction & bidding platform with a modular architecture: user management, dealer onboarding, auction workflows.',
@@ -187,7 +192,8 @@ export const experience: { heading: string; roles: Role[] } = {
       company: 'DigiTeam Solutions',
       workMode: 'Remote',
       period: 'Nov 2025 – Feb 2026',
-      context: 'Project: Pre-MTD Self Assessment application integrated with HMRC.',
+      context: 'Project: TaxBerry, a Pre-MTD Self Assessment application integrated with HMRC.',
+      link: { label: 'taxberry.co.uk', url: taxBerryUrl },
       bullets: [
         'Supports dynamic UK tax forms (SA100, SA102, SA103, SA110) for employment, benefits and directorship.',
         'Reusable dynamic questionnaire system and section-driven workflow engine in React with conditional fields, validation and real-time computed fields.',
@@ -199,7 +205,9 @@ export const experience: { heading: string; roles: Role[] } = {
       company: 'AA Solutions',
       workMode: 'On-site',
       period: 'Apr 2025 – Oct 2025',
-      context: 'Project: Offline-First Lab Management System (Electron).',
+      context:
+        'Project: AALIMS, an Offline-First Lab Management System (Electron), live on the Microsoft Store.',
+      link: { label: 'AALIMS on the Microsoft Store', url: aalimsUrl },
       stack: ['Electron', 'React', 'Node.js', 'SQLite', 'MongoDB'],
       bullets: [
         'Offline-first distributed architecture: each Electron node keeps a fully replicated dataset, minimizing downtime and preventing data loss without internet.',
@@ -230,29 +238,48 @@ export const education = {
 
 export type ProjectIcon = 'audit' | 'voice' | 'auction' | 'tax' | 'sync'
 
+export interface ProjectImage {
+  /** File in /public. */
+  src: string
+  alt: string
+  width: number
+  height: number
+}
+
 export interface Project {
   title: string
-  kind: 'Work project' | 'Personal project' | 'Contract work'
+  kind: string
   icon: ProjectIcon
   tags: string[]
   description?: string
   /** Rendered as a full-width case study. Architecture only: no client data or code. */
   caseStudy?: { heading: string; points: string[] }[]
-  /** Path to a real screenshot in /public (16:9). A generated card is shown without one. */
-  image?: string
+  /** Real screenshots, main one first. A generated card is shown when there are none. */
+  images?: ProjectImage[]
+  /** Shows the "Live" badge. */
+  isLive?: boolean
+  /** Leave out when there is no public link: no button is rendered. */
   link?: { label: string; url: string }
-  /** Shows the "Private / NDA" label. */
-  isPrivate?: boolean
 }
 
-export const projects: { heading: string; privateLabel: string; items: Project[] } = {
+export const projects: { heading: string; liveLabel: string; items: Project[] } = {
   heading: 'Featured Projects',
-  privateLabel: 'Private / NDA',
+  liveLabel: 'Live',
   items: [
     {
       title: 'Synkli Audit & Activity Logging Engine',
-      kind: 'Work project',
+      kind: 'Work project · The Kalculators',
       icon: 'audit',
+      isLive: true,
+      // Public homepage only. Never add screenshots of the private portals.
+      images: [
+        {
+          src: '/projects/synkli-home.png',
+          alt: 'Synkli public homepage headlined "Practice Management Software For Accountants"',
+          width: 1600,
+          height: 1000,
+        },
+      ],
       tags: ['Node.js', 'Express.js', 'PostgreSQL', 'Sequelize', 'Event-driven design'],
       caseStudy: [
         {
@@ -283,7 +310,73 @@ export const projects: { heading: string; privateLabel: string; items: Project[]
           ],
         },
       ],
-      link: { label: 'Product site', url: 'https://synkli.com.au/' },
+      link: { label: 'Product site', url: synkliUrl },
+    },
+    {
+      title: 'AALIMS: Offline-First Lab Management System',
+      kind: 'Work project · AA Solutions',
+      icon: 'sync',
+      isLive: true,
+      description:
+        'Windows desktop LIMS for medical labs: patients, tests, samples, results, reports and billing; works offline on a local database with real-time cloud sync between devices; multi-branch, roles and permissions, audit log.',
+      images: [
+        {
+          src: '/projects/aalims-dashboard.webp',
+          alt: 'AALIMS admin dashboard showing new patients, cases, appointments and revenue',
+          width: 1600,
+          height: 977,
+        },
+        {
+          src: '/projects/aalims-report.webp',
+          alt: 'AALIMS summary report showing billing, discounts, collections and expenses',
+          width: 1600,
+          height: 974,
+        },
+        {
+          src: '/projects/aalims-login.webp',
+          alt: 'AALIMS sign-in screen for the laboratory management system',
+          width: 1600,
+          height: 980,
+        },
+      ],
+      tags: ['Electron', 'React', 'Node.js', 'SQLite', 'MongoDB', 'Socket.IO'],
+      link: { label: 'Microsoft Store', url: aalimsUrl },
+    },
+    {
+      title: 'DealWheels: Car Marketplace & Live Auctions',
+      kind: 'Contract work',
+      icon: 'auction',
+      isLive: true,
+      description:
+        'Car marketplace for Pakistan with verified sellers, live auctions and offers. I built the backend: NestJS + PostgreSQL modular architecture, role-based auth, dealer verification workflow, Cloudflare R2 pre-signed uploads, and a Redis + BullMQ pipeline with ClamAV virus scanning.',
+      images: [
+        {
+          src: '/projects/dealwheels-home.png',
+          alt: 'DealWheels homepage with a featured car listing and search filters',
+          width: 1600,
+          height: 1000,
+        },
+        {
+          src: '/projects/dealwheels-cars.png',
+          alt: 'DealWheels used car listings with filters for make, model, city and price',
+          width: 1600,
+          height: 1000,
+        },
+      ],
+      tags: ['NestJS', 'PostgreSQL', 'Redis', 'BullMQ', 'Cloudflare R2', 'ClamAV'],
+      link: { label: 'Live demo', url: dealWheelsUrl },
+    },
+    {
+      title: 'TaxBerry: UK Self Assessment Tax Filing Platform',
+      kind: 'Contract work · DigiTeam Solutions',
+      icon: 'tax',
+      isLive: true,
+      description:
+        'Tax filing tool for UK individuals, sole traders and landlords, integrated with HMRC. I built the dynamic tax forms (SA100, SA102, SA103, SA110), the reusable questionnaire system and the section-driven workflow engine.',
+      // TODO: add public/projects/taxberry-home.png (1600x1000). The site returned HTTP 403
+      // to the capture script, so take it by hand, then add an `images` entry here.
+      tags: ['React', 'Node.js', 'BullMQ', 'PDF generation', 'HMRC APIs'],
+      link: { label: 'Live site', url: taxBerryUrl },
     },
     {
       title: 'Social Lab: AI-Powered English Communication Platform',
@@ -291,35 +384,8 @@ export const projects: { heading: string; privateLabel: string; items: Project[]
       icon: 'voice',
       description:
         'Real-time voice conversations with an AI using the OpenAI Realtime API with live transcripts; AI feedback on strengths and areas to improve; admin portal to create communication labs; Supabase auth, database and realtime.',
+      // TODO: add public/projects/social-lab-home.png and an `images` entry here.
       tags: ['Next.js', 'React', 'Supabase', 'OpenAI Realtime API'],
-      // TODO: add `image` (real screenshot) and `link` (live demo or repository).
-    },
-    {
-      title: 'Car Auction & Bidding Platform',
-      kind: 'Contract work',
-      icon: 'auction',
-      description:
-        'Modular backend for user management, dealer onboarding and auction workflows, with direct-to-storage uploads and an event-driven pipeline that virus-scans documents.',
-      tags: ['NestJS', 'PostgreSQL', 'Redis', 'BullMQ', 'Cloudflare R2', 'ClamAV'],
-      isPrivate: true,
-    },
-    {
-      title: 'HMRC Self Assessment Platform',
-      kind: 'Contract work',
-      icon: 'tax',
-      description:
-        'Pre-MTD Self Assessment application with dynamic UK tax forms, a reusable questionnaire and workflow engine, background jobs for delayed HMRC responses and PDF generation.',
-      tags: ['React', 'Node.js', 'BullMQ', 'PDF generation'],
-      isPrivate: true,
-    },
-    {
-      title: 'Offline-First Lab Management System',
-      kind: 'Work project',
-      icon: 'sync',
-      description:
-        'Electron application where each node keeps a fully replicated dataset and syncs in both directions in real time, so work continues without internet.',
-      tags: ['Electron', 'React', 'Node.js', 'Socket.IO', 'SQLite', 'MongoDB'],
-      isPrivate: true,
     },
     // Not shown yet. Uncomment when it is ready (and add 'assistant' to ProjectIcon
     // plus an icon for it in components/Projects.tsx).

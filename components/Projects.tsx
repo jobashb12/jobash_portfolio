@@ -1,4 +1,4 @@
-import { ExternalLink, FileText, Gavel, Lock, Mic, RefreshCw, ScrollText } from 'lucide-react'
+import { ExternalLink, FileText, Gavel, Mic, RefreshCw, ScrollText } from 'lucide-react'
 import Image from 'next/image'
 import { projects, type Project, type ProjectIcon } from '@/data/portfolio'
 import { cn } from '@/lib/utils'
@@ -12,33 +12,70 @@ const icons: Record<ProjectIcon, typeof Mic> = {
   sync: RefreshCw,
 }
 
-/** Generated header (icon, name, gradient), or a screenshot when one is provided. */
+/** Main screenshot with thumbnails, or a generated card (icon, name, gradient) without one. */
 function ProjectHeader({ project }: { project: Project }) {
   const Icon = icons[project.icon]
   const title = <h3 className="text-xl font-semibold">{project.title}</h3>
+  const [main, ...others] = project.images ?? []
 
-  if (project.image) {
+  if (!main) {
     return (
-      <>
-        <div className="relative aspect-video">
-          <Image
-            src={project.image}
-            alt={`Screenshot of ${project.title}`}
-            fill
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="px-4 pt-4 sm:px-6">{title}</div>
-      </>
+      <div className="flex aspect-[16/10] flex-col justify-between gap-4 bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 p-4 text-white sm:p-6">
+        <Icon aria-hidden="true" className="h-9 w-9" />
+        {title}
+      </div>
     )
   }
 
+  const wide = Boolean(project.caseStudy)
+
   return (
-    <div className="flex min-h-40 flex-col justify-between gap-4 bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 p-4 text-white sm:p-6">
-      <Icon aria-hidden="true" className="h-9 w-9" />
-      {title}
-    </div>
+    <>
+      <div
+        className={cn(
+          'relative aspect-[16/10] border-b border-border bg-muted',
+          wide && 'md:aspect-[2/1]',
+        )}
+      >
+        <Image
+          src={main.src}
+          alt={main.alt}
+          fill
+          sizes={
+            wide
+              ? '(min-width: 1088px) 1024px, 100vw'
+              : '(min-width: 1088px) 496px, (min-width: 768px) 50vw, 100vw'
+          }
+          className="object-cover object-top"
+        />
+      </div>
+
+      {others.length > 0 && (
+        <ul className="grid grid-cols-3 gap-2 px-4 pt-3 sm:px-6">
+          {others.map((image) => (
+            <li key={image.src}>
+              <a
+                href={image.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block overflow-hidden rounded-md border border-border hover:border-accent"
+              >
+                <Image
+                  src={image.src}
+                  alt={`${image.alt} (opens full size)`}
+                  width={image.width}
+                  height={image.height}
+                  sizes="160px"
+                  className="h-auto w-full"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div className="px-4 pt-4 sm:px-6">{title}</div>
+    </>
   )
 }
 
@@ -55,10 +92,18 @@ function ProjectCard({ project }: { project: Project }) {
       <ProjectHeader project={project} />
 
       <div className="flex flex-1 flex-col gap-4 p-4 sm:p-6">
-        <p className="text-sm font-medium text-muted-foreground">
-          {project.kind}
-          {caseStudy && ' · Case study'}
-        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          {project.isLive && (
+            <span className="inline-flex items-center gap-2 rounded-full border border-green-700 px-3 py-1 text-xs font-semibold text-green-800 dark:border-green-400 dark:text-green-300">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-current" />
+              {projects.liveLabel}
+            </span>
+          )}
+          <p className="text-sm font-medium text-muted-foreground">
+            {project.kind}
+            {caseStudy && ' · Case study'}
+          </p>
+        </div>
 
         {project.description && <p className="text-muted-foreground">{project.description}</p>}
 
@@ -90,17 +135,12 @@ function ProjectCard({ project }: { project: Project }) {
             href={project.link.url}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`${project.link.label}: ${project.title} (opens in a new tab)`}
             className="button-base self-start border border-accent text-sm text-accent hover:bg-accent/10"
           >
             {project.link.label}
             <ExternalLink aria-hidden="true" className="h-4 w-4" />
           </a>
-        )}
-        {project.isPrivate && (
-          <p className="inline-flex items-center gap-2 self-start rounded-md border border-border px-3 py-1 text-xs font-medium text-muted-foreground">
-            <Lock aria-hidden="true" className="h-3 w-3" />
-            {projects.privateLabel}
-          </p>
         )}
       </div>
     </article>
