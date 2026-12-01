@@ -1,80 +1,40 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import { portfolioData } from '@/lib/data'
-
-const sectionVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-      delayChildren: 0.1,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5 },
-  },
-}
+import { Bot } from 'lucide-react'
+import { about } from '@/data/portfolio'
+import { SectionHeading } from './SectionHeading'
 
 export function About() {
   return (
-    <section id="about" className="section-container scroll-mt-20">
-      <motion.div
-        variants={sectionVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-100px' }}
-        className="max-w-4xl mx-auto"
-      >
-        {/* Section Header */}
-        <motion.div variants={itemVariants} className="mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="gradient-text">{portfolioData.about.title}</span>
-          </h2>
-          <div className="h-1 w-20 bg-accent rounded-full" />
-        </motion.div>
+    <section id="about" aria-labelledby="about-heading" className="section-container defer-render">
+      <div className="mx-auto max-w-4xl">
+        <SectionHeading id="about-heading">{about.heading}</SectionHeading>
 
-        {/* About Content */}
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Text Content */}
-          <motion.div variants={itemVariants} className="space-y-6">
-            {portfolioData.about.description.split('\n\n').map((paragraph, index) => (
-              <p
-                key={index}
-                className="text-base md:text-lg text-muted-foreground leading-relaxed"
-              >
+        <div className="grid items-start gap-10 md:grid-cols-2 md:gap-12">
+          <div className="space-y-6">
+            {about.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="text-base text-muted-foreground md:text-lg">
                 {paragraph}
               </p>
             ))}
-          </motion.div>
+          </div>
 
-          {/* Stats Cards */}
-          <motion.div
-            variants={itemVariants}
-            className="grid grid-cols-2 gap-4"
-          >
-            {portfolioData.stats.map((stat, index) => (
-              <motion.div
-                key={index}
-                whileHover={{ translateY: -8 }}
-                className="card-base"
-              >
-                <div className="text-3xl font-bold gradient-text mb-2">
-                  {stat.value}
-                </div>
-                <p className="text-sm text-muted-foreground">{stat.label}</p>
-              </motion.div>
+          <dl className="grid grid-cols-2 gap-4">
+            {about.stats.map((stat) => (
+              <div key={stat.label} className="card-base flex flex-col-reverse justify-end">
+                <dt className="text-sm text-muted-foreground">{stat.label}</dt>
+                <dd className="gradient-text mb-2 text-3xl font-bold">{stat.value}</dd>
+              </div>
             ))}
-          </motion.div>
+          </dl>
         </div>
-      </motion.div>
+
+        <div className="card-base mt-10 border-l-4 border-l-accent">
+          <h3 className="mb-3 flex items-center gap-3 text-xl font-semibold">
+            <Bot aria-hidden="true" className="h-6 w-6 shrink-0 text-accent" />
+            {about.ai.heading}
+          </h3>
+          <p className="text-muted-foreground">{about.ai.body}</p>
+        </div>
+      </div>
     </section>
   )
 }
