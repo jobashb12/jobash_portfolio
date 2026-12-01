@@ -174,10 +174,10 @@ export const experience: { heading: string; roles: Role[] } = {
     },
     {
       role: 'Full Stack Developer (Contract)',
-      company: 'Confidential Client',
+      company: 'DealWheels',
       workMode: 'Remote',
       period: 'Mar 2026 – Aug 2026',
-      context: 'Project: DealWheels, Car Auction & Bidding Platform.',
+      context: 'Project: Car Auction & Bidding Platform.',
       link: { label: 'Live demo', url: dealWheelsUrl },
       stack: ['NestJS', 'PostgreSQL', 'Redis', 'BullMQ', 'Cloudflare R2'],
       bullets: [
